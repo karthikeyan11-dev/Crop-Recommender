@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommender</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌱 Smart Crop Recommender</h1>
+        {% if error %}
+        <div class="error-message">
+            ⚠️ Error: {{ error }}
+        </div>
+        {% endif %}
+        <form method="POST">
+            <div class="input-group">
+                <label>Nitrogen (N):</label>
+                <input type="number" step="0.1" name="N" 
+                value="{{ form_data.N if form_data.N != None else '' }}" >
+            </div>
+            <div class="input-group">
+                <label>Phosphorous (P):</label>
+                <input type="number" step="0.1" name="P" 
+                value="{{ form_data.P if form_data.P != None else '' }}" >
+            </div>
+            <div class="input-group">
+                <label>Potassium (K):</label>
+                <input type="number" step="0.1" name="K" 
+                value="{{ form_data.K if form_data.K != None else '' }}" >
+            </div>
+            <div class="input-group">
+                <label>Temperature (°C):</label>
+                <input type="number" step="0.1" name="temperature" 
+                value="{{ form_data.temperature if form_data.temperature != None else '' }}" >
+            </div>
+            <div class="input-group">
+                <label>Humidity (%):</label>
+                <input type="number" step="0.1" name="humidity" 
+                value="{{ form_data.humidity if form_data.humidity != None else '' }}" >
+            </div>
+            <div class="input-group">
+                <label>pH (0-14):</label>
+                <input type="number" name="ph" step="0.1" min="0" max="14"
+                value="{{ form_data.ph if form_data.ph != None else '' }}" >
+            </div>
+            <!-- TEMPORARY DEBUG -->
+            <div style="color: grey; font-size: 0.8em;">
+                Debug - pH value sent to template: "{{ form_data.ph }}"
+             </div>
+            <div class="input-group">
+                <label>Rainfall (mm):</label>
+                <input type="number" step="0.1" name="rainfall" 
+                value="{{ form_data.rainfall if form_data.rainfall != None else '' }}" >
+            </div>
+            <button type="submit">Recommend Crop</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>✅ Best Crop to Grow:</h2>
+            <p class="crop">{{ prediction }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
